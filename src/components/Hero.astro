@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import rimWheelHero from "../assets/images/Gallery/Rim wheel.png";
 import logo from "../assets/images/Logotipo.png";
-import yelpIcon from "../assets/images/yelp-svgrepo-com.svg";
 import yelpLogo from "../assets/images/yelp_logo.png";
 ---
 
@@ -21,6 +20,7 @@ import yelpLogo from "../assets/images/yelp_logo.png";
             class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black z-10"
         >
         </div>
+
         <!-- Rim Wheel Background Image - LCP optimization -->
         <Image
             src={rimWheelHero}
@@ -32,8 +32,7 @@ import yelpLogo from "../assets/images/yelp_logo.png";
             loading="eager"
             fetchpriority="high"
             format="webp"
-quality={80}
-
+            quality={80}
         />
     </div>
 
@@ -42,41 +41,38 @@ quality={80}
         <div class="flex justify-center mb-8">
             <Image
                 src={logo}
-                alt="HRZ Wheel  - Professional Mobile Alloy Wheel Repair in Los Angeles & Orange County"
-                title="HRZ Wheel  - Expert Alloy Wheel Repair & Curb Rash Repair"
+                alt="HRZ Wheel - Professional Mobile Alloy Wheel Repair in Los Angeles & Orange County"
+                title="HRZ Wheel - Expert Alloy Wheel Repair & Curb Rash Repair"
                 class="h-48 md:h-64 w-auto drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]"
                 loading="eager"
                 width={300}
                 height={256}
                 format="webp"
-quality={85}
-
+                quality={85}
             />
         </div>
 
- <h1 class="text-center">
-  <span class="block font-extrabold tracking-[-0.02em] leading-none text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-    <span class="text-white">HRZ</span>
-    <span
-      class="animate-shine bg-[linear-gradient(110deg,#C9A227_35%,#FFF3C4_50%,#C9A227_65%)] bg-[length:200%_100%] bg-clip-text text-transparent"
-    >Wheel</span>
-  </span>
+        <!-- Heading -->
+        <h1 class="text-center">
+            <span class="block font-extrabold tracking-[-0.02em] leading-none text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+                <span class="text-white">HRZ</span>
+                <span
+                    class="animate-shine bg-[linear-gradient(110deg,#C9A227_35%,#FFF3C4_50%,#C9A227_65%)] bg-[length:200%_100%] bg-clip-text text-transparent"
+                >Wheel</span>
+            </span>
 
-  <span class="mt-7 md:mt-8 block text-lg sm:text-xl md:text-2xl font-medium text-white/90 max-w-3xl mx-auto">
-    Mobile Wheel Repair in Hacienda Heights, Orange County &amp; Los Angeles
-  </span>
-</h1>
+            <span class="mt-7 md:mt-8 block text-lg sm:text-xl md:text-2xl font-medium text-white/90 max-w-3xl mx-auto">
+                Mobile Wheel Repair in Hacienda Heights, Orange County &amp; Los Angeles
+            </span>
+        </h1>
 
-<p class="mt-6 md:mt-8 text-base sm:text-lg leading-relaxed text-white/70 max-w-2xl mx-auto">
-  Expert mobile repair for scratched or scuffed wheels across Orange County &amp; Los Angeles. Professional alloy wheel repair, curb rash.
-</p>
+        <!-- Supporting copy -->
+        <p class="mt-6 md:mt-8 text-base sm:text-lg leading-relaxed text-white/70 max-w-2xl mx-auto">
+            Expert mobile repair for scratched or scuffed wheels across Orange County &amp; Los Angeles. Professional alloy wheel repair, curb rash.
+        </p>
 
-<div class="mt-10 md:mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center">
-
-
-        <div
-            class="flex flex-col sm:flex-row gap-6 justify-center items-center"
-        >
+        <!-- CTAs -->
+        <div class="mt-10 md:mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center">
             <a
                 href="/quote"
                 class="w-full sm:w-auto bg-gold-500 hover:bg-gold-400 text-black px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]"
@@ -99,22 +95,13 @@ quality={85}
 
         <!-- Trust Indicators -->
         <div
-            class="mt-12 md:mt-16 flex flex-wrap justify-center items-center gap-4 md:gap-8 text-gray-400 grayscale opacity-70 px-4"
+            class="mt-14 md:mt-20 w-full flex flex-wrap justify-center items-center gap-4 md:gap-8 text-gray-400 opacity-70 px-4"
         >
-            <span
-                class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap"
-                >LOS ANGELES</span
-            >
+            <span class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap">LOS ANGELES</span>
             <span class="hidden sm:inline text-gold-500">•</span>
-            <span
-                class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap"
-                >ORANGE COUNTY</span
-            >
+            <span class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap">ORANGE COUNTY</span>
             <span class="hidden sm:inline text-gold-500">•</span>
-            <span
-                class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap"
-                >SAME DAY SERVICE</span
-            >
+            <span class="text-xs md:text-sm font-medium tracking-widest whitespace-nowrap">SAME DAY SERVICE</span>
         </div>
     </div>
 </section>
@@ -123,8 +110,6 @@ quality={85}
     .animate-shine {
         animation: shine 8s linear infinite;
         will-change: background-position;
-        transform: translateZ(0);
-        backface-visibility: hidden;
     }
 
     @keyframes shine {
@@ -136,4 +121,3 @@ quality={85}
         }
     }
 </style>
-
