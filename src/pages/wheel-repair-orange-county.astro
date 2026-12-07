@@ -3,11 +3,12 @@
 // URL: https://hrzwheel.com/wheel-repair-orange-county
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import { cities } from '../data/cities';
 
 const pageData = {
   title: 'Mobile Wheel Repair Orange County — Same-Day | HRZ Wheel',
-description:
-  'Mobile wheel repair across Orange County — Irvine, Anaheim, Huntington Beach & more. Curb rash & alloy wheel repair at your location. Same-day service, 4.8★ reviews. Free quote.',
+  description:
+    'Mobile wheel repair across Orange County — Irvine, Anaheim, Huntington Beach & more. Curb rash & alloy wheel repair at your location. Same-day service, 4.8★ reviews. Free quote.',
   image: '/og-image.png',
 };
 
@@ -32,7 +33,7 @@ const faqSchema = {
         text: 'We handle curb rash repair, cosmetic wheel repair, scuff removal, and alloy wheel restoration — all performed on-site at your location.',
       },
     },
-       {
+    {
       '@type': 'Question',
       name: 'How quickly can you come to Orange County?',
       acceptedAnswer: {
@@ -66,10 +67,7 @@ const faqSchema = {
     },
   ],
 };
-import { cities } from "../data/cities";
-
 ---
-covers Orange County
 <Layout title={pageData.title} description={pageData.description} image={pageData.image}>
   <Header />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -174,6 +172,8 @@ covers Orange County
     </div>
   </section>
 
+
+  
   <!-- Service Areas -->
   <section class="py-20 px-6">
     <div class="mx-auto max-w-4xl">
@@ -181,7 +181,7 @@ covers Orange County
       <p class="text-lg text-gray-400 text-center mb-10">
         Our mobile wheel repair covers Orange County, including:
       </p>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         {cities.map((city) => (
           <div class="flex items-center gap-2 text-gray-300">
             <span class="text-gold-500">&#10003;</span>
@@ -195,8 +195,6 @@ covers Orange County
           </div>
         ))}
       </div>
-
-      </div>
       <p class="mt-8 text-center text-gray-400">
         Not sure if we cover your city? <a href="/quote" class="text-gold-500 font-semibold underline">Contact us</a> —
         we likely do.
@@ -204,10 +202,10 @@ covers Orange County
     </div>
   </section>
 
-    <!-- Before / After -->
+  <!-- Before / After -->
   <section class="py-20 px-6 bg-zinc-950">
     <div class="mx-auto max-w-4xl">
-      <h2 class="text-3xl font-bold text-white text-center mb-4">Before & After</h2>
+      <h2 class="text-3xl font-bold text-white text-center mb-4">Before &amp; After</h2>
       <p class="text-gray-400 text-center mb-10">
         Real results from our wheel repairs in Orange County and beyond.
       </p>
@@ -218,6 +216,7 @@ covers Orange County
       </div>
     </div>
   </section>
+
   <!-- Why Choose Us -->
   <section class="py-20 px-6 bg-zinc-950">
     <div class="mx-auto max-w-4xl">
@@ -239,13 +238,12 @@ covers Orange County
           <p class="text-gray-400">No need to drive to a shop. We perform the repair at your home, office, or anywhere in Orange County.</p>
         </div>
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
-          <h3 class="text-xl font-bold text-gold-500 mb-3">All Makes & Models</h3>
+          <h3 class="text-xl font-bold text-gold-500 mb-3">All Makes &amp; Models</h3>
           <p class="text-gray-400">Audi, BMW, Mercedes, Tesla, Honda, Subaru, Lexus, and more — we repair all alloy wheel finishes.</p>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- FAQ -->
   <section class="py-20 px-6">
@@ -266,7 +264,7 @@ covers Orange County
             performed on-site at your location.
           </p>
         </div>
-               <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
           <h3 class="text-lg font-bold text-gold-500 mb-2">How quickly can you come to OC?</h3>
           <p class="text-gray-400">
             We typically schedule Orange County appointments within a few days, and same-week service
@@ -292,7 +290,7 @@ covers Orange County
           </p>
         </div>
       </div>
-
+    </div>
   </section>
 
   <!-- CTA -->
