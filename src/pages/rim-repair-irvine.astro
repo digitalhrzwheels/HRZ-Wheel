@@ -56,6 +56,12 @@ const faqSchema = {
 
 <Layout title={pageData.title} description={pageData.description} image={pageData.image}>
   <Header />
+  <nav class="pt-24 px-6 text-sm text-gray-400">
+    <a href="/" class="hover:text-gold-500">Home</a> ›
+    <a href="/wheel-repair-orange-county" class="hover:text-gold-500">Orange County</a> ›
+    <span class="text-gray-500">Irvine</span>
+  </nav>
+
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- Hero -->
