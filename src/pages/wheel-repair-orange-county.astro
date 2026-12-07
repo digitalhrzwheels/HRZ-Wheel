@@ -181,18 +181,21 @@ covers Orange County
       <p class="text-lg text-gray-400 text-center mb-10">
         Our mobile wheel repair covers Orange County, including:
       </p>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {[
-          'Irvine', 'Anaheim', 'Huntington Beach', 'Costa Mesa', 'Newport Beach',
-          'Santa Ana', 'Orange', 'Fullerton', 'Garden Grove', 'Laguna Beach',
-          'Laguna Niguel', 'Mission Viejo', 'Tustin', 'Fountain Valley', 'Brea',
-          'Yorba Linda', 'Lake Forest', 'Aliso Viejo',
-        ].map((city) => (
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {cities.map((city) => (
           <div class="flex items-center gap-2 text-gray-300">
             <span class="text-gold-500">&#10003;</span>
-            {city}
+            {city.href ? (
+              <a href={city.href} class="text-gold-500 font-semibold underline hover:text-gold-400">
+                {city.name}
+              </a>
+            ) : (
+              city.name
+            )}
           </div>
         ))}
+      </div>
+
       </div>
       <p class="mt-8 text-center text-gray-400">
         Not sure if we cover your city? <a href="/quote" class="text-gold-500 font-semibold underline">Contact us</a> —
