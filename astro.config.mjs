@@ -19,7 +19,7 @@ export default defineConfig({
             tailwindcss(),
         ],
     },
-    trailingSlash: 'never',
+    trailingSlash: 'always',
     build: {
         inlineStylesheets: 'auto',
         target: 'es2022',
@@ -42,4 +42,3 @@ export default defineConfig({
         densities: [1, 1.5, 2],
     },
 });
-
