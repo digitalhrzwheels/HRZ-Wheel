@@ -286,9 +286,10 @@
 
                     <!-- Photos -->
                     <div class="space-y-2">
-                        <span
+                        <label
+                            for="photos"
                             class="block text-sm font-bold text-gold-500 uppercase tracking-wider"
-                            >Photos (Max 10, Max 5MB each)</span
+                            >Photos (Max 10, Max 5MB each)</label
                         >
                         <div class="relative">
                             <input
@@ -525,9 +526,7 @@
     const MAX_BYTES = MAX_SIZE_MB * 1024 * 1024;
     const MAX_DIM = 1920;
 
-    // ========================================
     // Custom Dropdown Functionality
-    // ========================================
     const dropdownToggle = document.querySelector(".custom-dropdown-toggle");
     const dropdownMenu = document.querySelector(".dropdown-menu");
     const dropdownOptions = document.querySelectorAll(".dropdown-option");
@@ -535,11 +534,13 @@
     const dropdownArrow = document.querySelector(".dropdown-arrow");
     const serviceInput = document.getElementById("service");
 
+    // Toggle dropdown
     dropdownToggle?.addEventListener("click", () => {
         dropdownMenu.classList.toggle("hidden");
         dropdownArrow.classList.toggle("rotate");
     });
 
+    // Select option
     dropdownOptions.forEach((option) => {
         option.addEventListener("click", () => {
             const value = option.getAttribute("data-value");
@@ -563,6 +564,7 @@
         });
     });
 
+    // Close dropdown when clicking outside
     document.addEventListener("click", (e) => {
         const target = e.target;
         if (!target.closest(".custom-dropdown")) {
@@ -717,7 +719,7 @@
     });
 
     // ========================================
-    // Photo Handling
+    // Photo handling
     // ========================================
     const form = document.getElementById("contact-form");
     const statusDiv = document.getElementById("form-status");
@@ -735,7 +737,7 @@
             if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
                 return reject(
                     new Error(
-                        `${file.name}: please upload a JPG, PNG or WebP image.`,
+                        `${file.name}: please upload a JPG, PNG or WebP photo.`,
                     ),
                 );
             }
@@ -747,10 +749,12 @@
 
             reader.onload = (event) => {
                 const img = new Image();
+
                 img.onerror = () =>
                     reject(
                         new Error(`${file.name}: unsupported image format.`),
                     );
+
                 img.onload = () => {
                     let width = img.width;
                     let height = img.height;
@@ -767,7 +771,7 @@
 
                     const canvas = document.createElement("canvas");
                     const ctx = canvas.getContext("2d");
-                    let quality = 0.85;
+                    let quality = 0.8;
                     let attempts = 0;
 
                     const render = () => {
@@ -800,7 +804,7 @@
                                 if (++attempts > 12) {
                                     return reject(
                                         new Error(
-                                            `${file.name}: could not compress below ${MAX_SIZE_MB}MB.`,
+                                            `${file.name}: could not be compressed below ${MAX_SIZE_MB}MB.`,
                                         ),
                                     );
                                 }
@@ -828,6 +832,7 @@
 
                     render();
                 };
+
                 img.src = event.target.result;
             };
         });
@@ -869,11 +874,11 @@
             btn.addEventListener("click", () => removeFile(index));
             div.appendChild(btn);
 
-            const nameDiv = document.createElement("div");
-            nameDiv.className =
+            const label = document.createElement("div");
+            label.className =
                 "absolute bottom-0 left-0 right-0 bg-black/60 p-2 text-xs text-white truncate";
-            nameDiv.textContent = file.name;
-            div.appendChild(nameDiv);
+            label.textContent = file.name;
+            div.appendChild(label);
 
             previewContainer.appendChild(div);
         });
@@ -905,7 +910,6 @@
         input.value = "";
 
         if (photoError) photoError.textContent = "";
-
         if (picked.length === 0) return;
 
         if (selectedFiles.length + picked.length > MAX_PHOTOS) {
@@ -933,20 +937,19 @@
             const reader = new FileReader();
             reader.onerror = () =>
                 reject(new Error(`Could not read ${file.name}`));
-            reader.onload = () =>
-                resolve(String(reader.result).split(",")[1]);
+            reader.onload = () => resolve(String(reader.result).split(",")[1]);
             reader.readAsDataURL(file);
         });
     }
 
     async function processImages(files) {
-        const processedImages = [];
-
         if (files.length > MAX_PHOTOS) {
             throw new Error(
                 `You can only upload a maximum of ${MAX_PHOTOS} photos.`,
             );
         }
+
+        const processedImages = [];
 
         for (const file of files) {
             processedImages.push({
@@ -969,8 +972,9 @@
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalBtnText = submitBtn.innerText;
 
-        const showError = (msg) => {
-            statusDiv.textContent = msg;
+        if (selectedFiles.length === 0) {
+            statusDiv.textContent =
+                "Please upload at least one photo of the damage.";
             statusDiv.classList.remove(
                 "hidden",
                 "bg-green-500/20",
@@ -982,22 +986,31 @@
                 "border",
                 "border-red-500/30",
             );
-        };
-
-        if (selectedFiles.length === 0) {
-            showError("Please upload at least one photo of the damage.");
-            return;
-        }
-
-        const turnstileToken = window.turnstile?.getResponse?.();
-        if (!turnstileToken) {
-            showError("Please complete the security check.");
             return;
         }
 
         submitBtn.disabled = true;
         submitBtn.innerText = "SENDING...";
         statusDiv.classList.add("hidden");
+
+        const turnstileToken = window.turnstile?.getResponse?.();
+        if (!turnstileToken) {
+            statusDiv.textContent = "Please complete the security check.";
+            statusDiv.classList.remove(
+                "hidden",
+                "bg-green-500/20",
+                "text-green-400",
+            );
+            statusDiv.classList.add(
+                "bg-red-500/20",
+                "text-red-400",
+                "border",
+                "border-red-500/30",
+            );
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalBtnText;
+            return;
+        }
 
         const formData = new FormData(form);
         const object = Object.fromEntries(formData);
@@ -1006,22 +1019,31 @@
         let attachments = [];
 
         try {
-            statusDiv.textContent = "Processing images...";
-            statusDiv.classList.remove("hidden");
-            attachments = await processImages(selectedFiles);
+            if (selectedFiles.length > 0) {
+                statusDiv.textContent = "Processing images...";
+                statusDiv.classList.remove("hidden");
+                attachments = await processImages(selectedFiles);
+            }
         } catch (error) {
             console.error(error);
-            showError(error.message);
+            statusDiv.textContent = error.message;
+            statusDiv.classList.remove(
+                "hidden",
+                "bg-green-500/20",
+                "text-green-400",
+            );
+            statusDiv.classList.add(
+                "bg-red-500/20",
+                "text-red-400",
+                "border",
+                "border-red-500/30",
+            );
             submitBtn.disabled = false;
             submitBtn.innerText = originalBtnText;
             return;
         }
 
-        const json = JSON.stringify({
-            ...object,
-            attachments,
-            turnstileToken,
-        });
+        const json = JSON.stringify({ ...object, attachments, turnstileToken });
 
         try {
             const response = await fetch("/send-email", {
@@ -1044,45 +1066,61 @@
             const result = await response.json();
             console.log("Server response:", result);
 
-            if (!response.ok) {
+            if (response.ok) {
+                statusDiv.textContent =
+                    "Message sent successfully! We will be in touch soon.";
+                statusDiv.classList.remove(
+                    "hidden",
+                    "bg-red-500/20",
+                    "text-red-400",
+                );
+                statusDiv.classList.add(
+                    "bg-green-500/20",
+                    "text-green-400",
+                    "border",
+                    "border-green-500/30",
+                );
+
+                form.reset();
+
+                previewUrls.forEach((url) => URL.revokeObjectURL(url));
+                previewUrls.clear();
+                selectedFiles = [];
+                updatePreviews();
+
+                if (photoError) photoError.textContent = "";
+
+                dropdownText.textContent = "Select a Service...";
+                dropdownText.classList.remove("text-white");
+                dropdownText.classList.add("text-gray-400");
+                dropdownOptions.forEach((opt) =>
+                    opt.classList.remove("selected"),
+                );
+
+                window.turnstile?.reset?.();
+            } else {
                 throw new Error(result.message || "Failed to send");
             }
-
-            statusDiv.textContent =
-                "Message sent successfully! We will be in touch soon.";
-            statusDiv.classList.remove(
-                "hidden",
-                "bg-red-500/20",
-                "text-red-400",
-            );
-            statusDiv.classList.add(
-                "bg-green-500/20",
-                "text-green-400",
-                "border",
-                "border-green-500/30",
-            );
-
-            form.reset();
-
-            previewUrls.forEach((url) => URL.revokeObjectURL(url));
-            previewUrls.clear();
-            selectedFiles = [];
-            updatePreviews();
-
-            dropdownText.textContent = "Select a Service...";
-            dropdownText.classList.remove("text-white");
-            dropdownText.classList.add("text-gray-400");
-            dropdownOptions.forEach((opt) => opt.classList.remove("selected"));
-
-            window.turnstile?.reset?.();
         } catch (error) {
             console.error(error);
-            showError(
-                "Something went wrong. Please try again or call us directly.",
+            statusDiv.textContent =
+                "Something went wrong. Please try again or call us directly.";
+            statusDiv.classList.remove(
+                "hidden",
+                "bg-green-500/20",
+                "text-green-400",
+            );
+            statusDiv.classList.add(
+                "bg-red-500/20",
+                "text-red-400",
+                "border",
+                "border-red-500/30",
             );
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerText = originalBtnText;
         }
     });
+
+    updatePreviews();
 </script>
