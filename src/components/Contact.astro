@@ -992,24 +992,7 @@
         submitBtn.innerText = "SENDING...";
         statusDiv.classList.add("hidden");
 
-        const turnstileToken = window.turnstile?.getResponse?.();
-        if (!turnstileToken) {
-            statusDiv.textContent = "Please complete the security check.";
-            statusDiv.classList.remove(
-                "hidden",
-                "bg-green-500/20",
-                "text-green-400",
-            );
-            statusDiv.classList.add(
-                "bg-red-500/20",
-                "text-red-400",
-                "border",
-                "border-red-500/30",
-            );
-            submitBtn.disabled = false;
-            submitBtn.innerText = originalBtnText;
-            return;
-        }
+       const turnstileToken = window.turnstile?.getResponse?.() || "";
 
         const formData = new FormData(form);
         const object = Object.fromEntries(formData);
