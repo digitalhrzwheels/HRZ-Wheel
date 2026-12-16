@@ -956,11 +956,14 @@
         }
 
         for (const file of files) {
-            if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-                throw new Error(
-                    `File ${file.name} is too large. Max size is ${MAX_SIZE_MB}MB.`,
-                );
-            }
+  const compressed = await compressImage(file);        // compress FIRST
+  if (compressed.size > MAX_SIZE_MB * 1024 * 1024) {   // then measure
+    throw new Error(
+      `File ${file.name} is too large. Max size is ${MAX_SIZE_MB}MB.`
+    );
+  }
+  processed.push(compressed);                          // upload this, not `file`
+}
 
             try {
                 const compressedBase64 = await compressImage(
