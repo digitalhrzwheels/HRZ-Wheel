@@ -98,11 +98,11 @@ function generateEmailHTML(data) {
   const phoneDigits = String(data.phone || "").replace(/\D/g, "").slice(-10);
   const phoneLink = phoneDigits ? `+1${phoneDigits}` : "";
 
-const smsHref = phoneLink
-  ? `sms:${phoneLink}?body=${encodeURIComponent(
-      `Hi ${firstName}, this is Hector from HRZ Wheel regarding your ${data.service} quote request. How can I help you?`
-    )}`
-  : "";
+
+const smsHref = `sms://${e164};?&body=${encodeURIComponent(
+    `Hi ${firstName}, this is Hector from HRZ Wheels about your ${service} quote request. When is a good time to talk?`
+)}`;
+
 
 const mailtoHref = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(
   `Your ${data.service} Quote Request - HRZ Wheel`
