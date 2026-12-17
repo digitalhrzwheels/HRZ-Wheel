@@ -65,7 +65,7 @@ export async function onRequestPost(context) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                from: 'HRZ Wheels <hector@hrzwheel.com>',
+               from: 'HRZ Wheel Quotes <quotes@hrzwheel.com>',
 to: ['hector@hrzwheel.com'],
 
                 reply_to: email,
