@@ -186,14 +186,30 @@ const mailtoHref = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURI
         </div>
       ` : ""}
 
-      <div style="margin-top:28px;text-align:center;">
-        ${phoneLink ? `
-          <a href="tel:${phoneLink}"
-             style="display:inline-block;background:#eab308;color:#111827;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">
-            CALL CUSTOMER
-          </a>
-        ` : ""}
-      </div>
+     
+<div style="margin-top:28px;text-align:center;">
+
+  ${phoneLink ? `
+    <a href="tel:${phoneLink}"
+       style="display:inline-block;background:#eab308;color:#111827;padding:15px 24px;margin:6px;border-radius:8px;text-decoration:none;font-weight:bold;">
+      📞 CALL CUSTOMER
+    </a>
+  ` : ""}
+
+  ${smsHref ? `
+    <a href="${smsHref}"
+       style="display:inline-block;background:#2563eb;color:#ffffff;padding:15px 24px;margin:6px;border-radius:8px;text-decoration:none;font-weight:bold;">
+      💬 TEXT CUSTOMER
+    </a>
+  ` : ""}
+
+  <a href="${mailtoHref}"
+     style="display:inline-block;background:#16a34a;color:#ffffff;padding:15px 24px;margin:6px;border-radius:8px;text-decoration:none;font-weight:bold;">
+    ✉️ REPLY TO CUSTOMER
+  </a>
+
+</div>
+
 
       <p style="margin-top:28px;color:#71717a;font-size:13px;text-align:center;">
         You can also use Reply in your email to respond directly to ${escapeHtml(firstName)}.
