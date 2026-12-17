@@ -98,6 +98,18 @@ function generateEmailHTML(data) {
   const phoneDigits = String(data.phone || "").replace(/\D/g, "").slice(-10);
   const phoneLink = phoneDigits ? `+1${phoneDigits}` : "";
 
+const smsHref = phoneLink
+  ? `sms:${phoneLink}?&body=${encodeURIComponent(
+      `Hi ${firstName}, this is Hector from HRZ Wheel regarding your ${data.service} quote request. How can I help you?`
+    )}`
+  : "";
+
+const mailtoHref = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(
+  `Your ${data.service} Quote Request - HRZ Wheel`
+)}&body=${encodeURIComponent(
+  `Hi ${firstName},\n\nThank you for contacting HRZ Wheel. I received your quote request and would be happy to help.\n\nBest regards,\nHector\nHRZ Wheel\n(626) 863-2885`
+)}`;
+
   const mapsLink = data.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address)}`
     : "";
