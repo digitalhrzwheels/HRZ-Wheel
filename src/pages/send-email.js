@@ -33,7 +33,7 @@ export async function POST(context) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                from: 'HRZ Wheels <hector@hrzwheel.com>', // Email autenticado
+                from: 'HRZ Wheel Quotes <quotes@hrzwheel.com>', // Email autenticado
                 to:  ['hector@hrzwheel.com'], // Email de destino (temporal)
                 reply_to: email,
                 subject: `✨ New Quote Request from ${name} - ${service}`,
