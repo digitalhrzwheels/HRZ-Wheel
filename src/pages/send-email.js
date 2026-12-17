@@ -99,7 +99,7 @@ function generateEmailHTML(data) {
   const phoneLink = phoneDigits ? `+1${phoneDigits}` : "";
 
 const smsHref = phoneLink
-  ? `sms:${phoneLink}?&body=${encodeURIComponent(
+  ? `sms:${phoneLink}?body=${encodeURIComponent(
       `Hi ${firstName}, this is Hector from HRZ Wheel regarding your ${data.service} quote request. How can I help you?`
     )}`
   : "";
