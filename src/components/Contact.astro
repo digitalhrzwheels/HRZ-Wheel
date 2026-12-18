@@ -1081,12 +1081,11 @@
 
                 window.turnstile?.reset?.();
             } else {
-                throw new Error(result.message || "Failed to send");
+              throw new Error(result.error || result.message || "Failed to send");
             }
         } catch (error) {
             console.error(error);
-            statusDiv.textContent =
-                "Something went wrong. Please try again or call us directly.";
+            statusDiv.textContent = error.message || "Unable to send request.";
             statusDiv.classList.remove(
                 "hidden",
                 "bg-green-500/20",
